@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Selamat Datang Kembali</h2>
+            <p>Silakan masuk ke akun Anda</p>
+        </div>
+
+        <form class="login-form">
+            <div class="input-group">
+                <span class="material-icons">person</span>
+                <input type="text" id="username" placeholder="Nama Pengguna atau Email" required>
+                <label for="username">Nama Pengguna</label>
+            </div>
+
+            <div class="input-group">
+                <span class="material-icons">lock</span>
+                <input type="password" id="password" placeholder="Kata Sandi Anda" required>
+                <label for="password">Kata Sandi</label>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox">
+                    Ingat Saya
+                </label>
+                <a href="#" class="forgot-password">Lupa Kata Sandi?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                MASUK
+                <span class="material-icons">arrow_forward</span>
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p>Belum punya akun? <a href="#" class="signup-link">Daftar Sekarang</a></p>
+        </div>
+    </div>
+</body>
+</html>

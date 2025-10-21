@@ -1,0 +1,212 @@
+/* Import Font Google (misalnya: Poppins) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Pengaturan Dasar */
+:root {
+    --primary-color: #4CAF50; /* Hijau */
+    --secondary-color: #388E3C; /* Hijau Tua */
+    --background-light: #f4f7f6;
+    --card-background: #ffffff;
+    --text-dark: #333;
+    --text-light: #777;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 1. Container Login */
+.login-container {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Interaktivitas: Sedikit mengangkat saat hover (untuk desktop/layar besar) */
+@media (min-width: 768px) {
+    .login-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* 2. Header */
+.login-header h2 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.login-header p {
+    color: var(--text-light);
+    margin-bottom: 30px;
+    font-size: 0.9em;
+}
+
+/* 3. Form Input Group */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2); /* Efek fokus interaktif */
+}
+
+.input-group span { /* Ikon */
+    color: var(--text-light);
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+.input-group input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    padding: 5px 0;
+    background: transparent;
+}
+
+/* 4. Placeholder dan Label Input */
+/* Menghilangkan placeholder default setelah fokus (untuk efek label bergerak) */
+.input-group input:focus::placeholder {
+    color: transparent;
+}
+
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 45px; /* Sesuaikan dengan ikon */
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 1em;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* Interaktivitas: Label bergerak ke atas saat input terisi atau fokus */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.75em;
+    color: var(--primary-color);
+    background: var(--card-background);
+    padding: 0 5px;
+    transform: translateY(0%);
+}
+
+/* 5. Opsi Form */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+.remember-me {
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+/* Interaktivitas: Hover pada link */
+.forgot-password:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* 6. Tombol Login */
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    text-transform: uppercase;
+}
+
+/* Interaktivitas: Efek Hover dan Active pada Tombol */
+.login-btn:hover {
+    background-color: var(--secondary-color);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.login-btn:active {
+    transform: scale(0.98); /* Efek tekan */
+}
+
+.login-btn span {
+    font-size: 1.2em;
+}
+
+/* 7. Footer */
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9em;
+    color: var(--text-dark);
+}
+
+.signup-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+/* Interaktivitas: Hover pada link */
+.signup-link:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* Media Query untuk Responsif (Jika layar lebih kecil dari 450px) */
+@media (max-width: 450px) {
+    .login-container {
+        padding: 30px 20px;
+        box-shadow: none; /* Hilangkan shadow di HP agar lebih clean */
+    }
+}
